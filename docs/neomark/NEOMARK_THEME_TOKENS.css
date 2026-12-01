@@ -1,0 +1,201 @@
+/*
+ * NeoMark Theme Tokens
+ * Design System v1.1 · Dark / Bone
+ *
+ * Canonical tokens for the application shell and NeoMark Suite.
+ * The rendered user document must not inherit these tokens by default.
+ *
+ * Migration note:
+ * The current application uses body.paper and legacy token names.
+ * Keep the aliases below until the theme migration and stored preferences
+ * have been verified. Do not add a second competing palette elsewhere.
+ */
+
+/* Dark is the safe default when no theme attribute has been applied. */
+:root,
+:root[data-theme="dark"],
+body:not(.paper):not([data-theme="bone"]) {
+  color-scheme: dark;
+
+  --nm-accent: #6C63FF;
+  --nm-accent-fg: #FFFFFF;
+
+  --nm-bg: #090C11;
+  --nm-surface-1: #10151C;
+  --nm-surface-2: #141B24;
+  --nm-surface-3: #19222D;
+
+  --nm-text: #E8EDF4;
+  --nm-text-soft: #C1CBD8;
+  --nm-text-muted: #929EAE;
+
+  --nm-line: rgba(184, 199, 218, .09);
+  --nm-line-strong: rgba(184, 199, 218, .16);
+
+  --nm-danger: #FF647C;
+  --nm-warning: #F4BE58;
+  --nm-success: #55D69A;
+
+  --nm-shadow:
+    12px 14px 28px rgba(0, 0, 0, .48),
+    -5px -5px 16px rgba(38, 49, 64, .20);
+
+  --nm-shadow-sm:
+    5px 6px 14px rgba(0, 0, 0, .42),
+    -3px -3px 10px rgba(38, 49, 64, .16);
+
+  --nm-inset:
+    inset 5px 6px 12px rgba(0, 0, 0, .48),
+    inset -3px -3px 10px rgba(38, 49, 64, .14);
+
+  --nm-inset-sm:
+    inset 3px 4px 8px rgba(0, 0, 0, .45),
+    inset -2px -2px 7px rgba(38, 49, 64, .12);
+}
+
+/* Bone is a warm mineral light theme, not pure white. */
+:root[data-theme="bone"],
+body.paper {
+  color-scheme: light;
+
+  --nm-bg: #D1CEC7;
+  --nm-surface-1: #D1CEC7;
+  --nm-surface-2: #D8D5CE;
+  --nm-surface-3: #E2DFD8;
+
+  --nm-text: #292923;
+  --nm-text-soft: #49473F;
+  --nm-text-muted: #68665E;
+
+  --nm-line: rgba(65, 61, 53, .13);
+  --nm-line-strong: rgba(65, 61, 53, .22);
+
+  --nm-danger: #B93845;
+  --nm-warning: #94600C;
+  --nm-success: #24734D;
+
+  --nm-shadow:
+    10px 10px 22px #B5B2AB,
+    -10px -10px 22px #EDEAE3;
+
+  --nm-shadow-sm:
+    5px 5px 11px #B9B6AF,
+    -5px -5px 11px #E9E6DF;
+
+  --nm-inset:
+    inset 5px 5px 10px #B9B6AF,
+    inset -5px -5px 10px #E9E6DF;
+
+  --nm-inset-sm:
+    inset 3px 3px 6px #BDBAB3,
+    inset -3px -3px 6px #E9E6DF;
+}
+
+/* Theme-independent geometry and typography. */
+:root {
+  --nm-radius-sm: 12px;
+  --nm-radius: 18px;
+  --nm-radius-lg: 20px;
+
+  --nm-space-1: 4px;
+  --nm-space-2: 8px;
+  --nm-space-3: 12px;
+  --nm-space-4: 16px;
+  --nm-space-5: 20px;
+  --nm-space-6: 24px;
+  --nm-space-8: 32px;
+  --nm-space-10: 40px;
+
+  --nm-font-ui: "Host Grotesk", Inter, "Segoe UI", system-ui, sans-serif;
+  --nm-font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  --nm-transition-fast: 140ms;
+  --nm-transition: 160ms;
+  --nm-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Accent derivations. Browsers without color-mix retain the defaults. */
+:root {
+  --nm-accent-soft: rgba(108, 99, 255, .14);
+  --nm-accent-softer: rgba(108, 99, 255, .07);
+  --nm-accent-line: rgba(108, 99, 255, .38);
+  --nm-accent-focus: rgba(108, 99, 255, .68);
+}
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    --nm-accent-soft: color-mix(in srgb, var(--nm-accent) 14%, transparent);
+    --nm-accent-softer: color-mix(in srgb, var(--nm-accent) 7%, transparent);
+    --nm-accent-line: color-mix(in srgb, var(--nm-accent) 38%, transparent);
+    --nm-accent-focus: color-mix(in srgb, var(--nm-accent) 68%, transparent);
+  }
+}
+
+/*
+ * Compatibility aliases for the current NeoMark stylesheet and Suite.
+ * These make a staged migration possible. Remove only after a repository-wide
+ * search confirms that no component depends on the legacy names.
+ */
+:root {
+  --bg: var(--nm-bg);
+  --panel: var(--nm-surface-1);
+  --panel2: var(--nm-surface-2);
+  --panel3: var(--nm-surface-3);
+  --hover: var(--nm-accent-softer);
+
+  --text: var(--nm-text);
+  --text2: var(--nm-text-soft);
+  --muted: var(--nm-text-muted);
+
+  --line: var(--nm-line);
+  --line2: var(--nm-line-strong);
+
+  --accent: var(--nm-accent);
+  --accentSoft: var(--nm-accent-soft);
+  --danger: var(--nm-danger);
+  --warn: var(--nm-warning);
+  --ok: var(--nm-success);
+
+  --radius: var(--nm-radius-sm);
+  --font: var(--nm-font-ui);
+  --mono: var(--nm-font-mono);
+
+  --shadow: var(--nm-shadow);
+  --shadow-sm: var(--nm-shadow-sm);
+  --inset: var(--nm-inset);
+  --inset-sm: var(--nm-inset-sm);
+}
+
+/* Baseline application controls. Component-specific rules remain elsewhere. */
+:where(button, input, select, textarea) {
+  font-family: var(--nm-font-ui);
+  transition:
+    background-color var(--nm-transition) var(--nm-ease),
+    border-color var(--nm-transition) var(--nm-ease),
+    box-shadow var(--nm-transition) var(--nm-ease),
+    color var(--nm-transition) var(--nm-ease),
+    transform var(--nm-transition) var(--nm-ease);
+}
+
+:where(button, input, select, textarea):focus-visible,
+:where([role="button"], a):focus-visible {
+  outline: 2px solid var(--nm-accent-focus);
+  outline-offset: 2px;
+}
+
+/* Use semantic status tokens. Accent is not a replacement for these states. */
+.nm-status-success { color: var(--nm-success); }
+.nm-status-warning { color: var(--nm-warning); }
+.nm-status-danger { color: var(--nm-danger); }
+.nm-status-muted { color: var(--nm-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
