@@ -63,3 +63,18 @@ Click **"Export"** to download the clean `.md` file or **"HTML"** to copy the st
 ---
 
 *Designed & Prepared by Eliana Noé — Let's get High-End markdown workflows.*
+
+
+---
+
+## 📚 Design & UI Architecture
+
+NeoMark's design and rendering specifications live in [docs/neomark](docs/neomark/):
+
+- [Design System v1.1](docs/neomark/NEOMARK_DESIGN_SYSTEM_V1.1.md) — product direction, Dark/Bone themes, depth, typography and migration sequence.
+- [Theme Tokens](docs/neomark/NEOMARK_THEME_TOKENS.css) — shared CSS variables and legacy compatibility aliases.
+- [Component Specification](docs/neomark/NEOMARK_COMPONENT_SPEC.md) — component-level visual and interaction contracts.
+- [HTML Rendering Policy](docs/neomark/HTML_RENDERING_POLICY.md) — safe embedded HTML, document CSS isolation and export parity.
+- [QA Checklist](docs/neomark/NEOMARK_QA_CHECKLIST.md) — responsive, accessibility, regression and security release gates.
+
+These files define the proposed design and implementation contract. They do not imply that the visual or HTML-rendering migration has already shipped.
