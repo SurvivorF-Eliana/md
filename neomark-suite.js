@@ -1,4 +1,4 @@
-/* NeoMark Suite v13.2.1 · Toolbar launcher placement */
+/* NeoMark Suite v13.2.2 · Initialization fix */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ed=$('#editor');
 if(!ed||$('#nmSuite'))return;
@@ -227,7 +227,7 @@ function renderLibrary(){
  $('#nmLibrary').innerHTML=entries.map((entry,i)=>'<div class="nmr nm-library-row"><div class="nm-library-copy"><b>'+esc(entry[0])+'</b><small>'+(entry[1].content||'').length.toLocaleString()+' characters</small></div><button class="nmbtn" data-library-open="'+i+'">Open</button></div>').join('')||'<div class="nmr nm-empty">No saved documents match this search.</div>';
  $$('#nmLibrary [data-library-open]').forEach(b=>b.onclick=()=>openLibraryEntry(entries[Number(b.dataset.libraryOpen)]));
 }
-async function backup(){const data={app:'NeoMark',version:'13.2.1',created:new Date().toISOString(),library:read('neomark_v11',{}),snippets:snippets(),snapshots:await all('snapshots'),assets:await all('assets')};dl('neomark-backup.json',JSON.stringify(data,null,2),'application/json')}
+async function backup(){const data={app:'NeoMark',version:'13.2.2',created:new Date().toISOString(),library:read('neomark_v11',{}),snippets:snippets(),snapshots:await all('snapshots'),assets:await all('assets')};dl('neomark-backup.json',JSON.stringify(data,null,2),'application/json')}
 function exportHtml(){
  const source=$('#previewInner').cloneNode(true);source.querySelectorAll('.copyCode').forEach(b=>b.remove());
  const body=source.innerHTML,title=esc(doc().name.replace(/\.md$/i,''));
