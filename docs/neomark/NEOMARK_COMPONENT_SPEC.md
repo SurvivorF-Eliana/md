@@ -24,6 +24,8 @@ Components consume shared theme tokens. They must not hard-code new theme palett
 
 **Current anchor:** .topbar, .brandArea, .brandCopy, .topActions
 
+The current build has a theme toggle but no dedicated Accent picker. Treat the Accent swatch/control described here as a planned addition, not an existing UI element.
+
 Purpose: global identity and high-level actions.
 
 - Surface: flat / primary panel.
