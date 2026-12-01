@@ -16,6 +16,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
+  /* Target redesign default. Current app baseline is hard-coded lime #D6FF00. */
   --nm-accent: #6C63FF;
   --nm-accent-fg: #FFFFFF;
 
