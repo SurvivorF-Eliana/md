@@ -101,6 +101,8 @@ Avoid pure white cards and cool blue-grey panels. They break the mineral charact
 - Default Accent: #6C63FF.
 - Accent can be changed without changing either theme.
 - Use it for primary actions, active navigation, selected rows, progress and focus.
+
+**Current implementation baseline:** the inspected NeoMark build still uses a hard-coded lime Accent (#D6FF00) and does not expose an Accent picker or persisted Accent preference. #6C63FF is the target default for the redesign. Accent customization is a planned capability, not an existing feature; do not describe it as shipped until the control, persistence and contrast handling are implemented.
 - Never use Accent as a full-page background.
 - Do not use Accent in place of danger, warning or success.
 - A user-selected Accent needs a contrast-aware foreground. The application should calculate or validate --nm-accent-fg rather than assuming white or black works for every custom color.
@@ -309,6 +311,8 @@ The current application has a compact single-file HTML architecture, with the Su
 ### Canonical theme contract
 
 Use one canonical root theme attribute: data-theme="dark" or data-theme="bone". During migration, preserve the existing body.paper behavior as a compatibility alias until all old theme reads/writes and stored preferences have been verified.
+
+**Observed baseline:** the current build stores theme as dark/paper in the existing NeoMark state object, persists that state in neomark_v11 and neomark_session, and applies the light theme by toggling body.paper. It does not currently set a root data-theme attribute. The migration must map stored paper to Bone and preserve the existing document data.
 
 ### Legacy token aliases
 
