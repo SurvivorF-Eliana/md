@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090c11">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>NeoMark v13.1</title>
+<title>NeoMark v13.2</title>
 <link rel="icon" id="favicon" type="image/png" href="https://raw.githubusercontent.com/SurvivorF-Eliana/DZ-ServerZ/main/Logos/Mines/e_Logo1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090c11;--panel:#10151c;--panel2:#141b24;--panel3:#19222d;--hover:rgba(108,99,255,.07);--text:#e8edf4;--text2:#c1cbd8;--muted:#929eae;--line:rgba(184,199,218,.09);--line2:rgba(184,199,218,.16);--accent:#6c63ff;--accent-fg:#fff;--accentSoft:rgba(108,99,255,.14);--accentSofter:rgba(108,99,255,.07);--accentLine:rgba(108,99,255,.38);--accentFocus:rgba(108,99,255,.68);--danger:#ff647c;--warn:#f4be58;--ok:#55d69a;--radius:12px;--radius-lg:18px;--font:'Host Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--shadow:12px 14px 28px rgba(0,0,0,.48),-5px -5px 16px rgba(38,49,64,.20);--shadow-sm:5px 6px 14px rgba(0,0,0,.42),-3px -3px 10px rgba(38,49,64,.16);--inset:inset 5px 6px 12px rgba(0,0,0,.48),inset -3px -3px 10px rgba(38,49,64,.14);--inset-sm:inset 3px 4px 8px rgba(0,0,0,.45),inset -2px -2px 7px rgba(38,49,64,.12)}
-body.paper{color-scheme:light;--bg:#d1cec7;--panel:#d1cec7;--panel2:#d8d5ce;--panel3:#e2dfd8;--hover:rgba(108,99,255,.07);--text:#292923;--text2:#49473f;--muted:#68665e;--line:rgba(65,61,53,.13);--line2:rgba(65,61,53,.22);--accent:#6c63ff;--accent-fg:#fff;--accentSoft:rgba(108,99,255,.14);--accentSofter:rgba(108,99,255,.07);--accentLine:rgba(108,99,255,.38);--accentFocus:rgba(108,99,255,.68);--danger:#b93845;--warn:#94600c;--ok:#24734d;--shadow:10px 10px 22px #b5b2ab,-10px -10px 22px #edeae3;--shadow-sm:5px 5px 11px #b9b6af,-5px -5px 11px #e9e6df;--inset:inset 5px 5px 10px #b9b6af,inset -5px -5px 10px #e9e6df;--inset-sm:inset 3px 3px 6px #bdbab3,inset -3px -3px 6px #e9e6df;--radius:12px;--radius-lg:18px}
+body.paper{color-scheme:light;--bg:#d1cec7;--panel:#d1cec7;--panel2:#d8d5ce;--panel3:#e2dfd8;--hover:rgba(108,99,255,.07);--text:#292923;--text2:#49473f;--muted:#68665e;--line:rgba(65,61,53,.13);--line2:rgba(65,61,53,.22);--accent:#6c63ff;--accent-fg:#fff;--accentSoft:rgba(108,99,255,.14);--accentSofter:rgba(108,99,255,.07);--accentLine:rgba(108,99,255,.38);--accentFocus:rgba(108,99,255,.68);--danger:#b93845;--warn:#94600c;--ok:#24734d;--shadow:0 10px 26px rgba(42,38,31,.11),0 2px 6px rgba(42,38,31,.045);--shadow-sm:0 2px 8px rgba(42,38,31,.065);--inset:inset 0 1px 3px rgba(42,38,31,.055);--inset-sm:inset 0 1px 2px rgba(42,38,31,.04);--radius:12px;--radius-lg:18px}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:var(--font);background:var(--bg);color:var(--text);transition:.2s}button,input,select,textarea{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 ::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
 #app{height:100%;height:100dvh;display:grid;grid-template-rows:58px minmax(0,1fr);overflow:hidden}
@@ -368,7 +368,7 @@ body{transition:background-color .18s ease,color .18s ease}
   <div class="brandArea">
     <button id="menuBtn" class="iconBtn menuBtn" aria-label="Archivos"><i class="fa-solid fa-bars"></i></button>
     <img id="brandLogo" class="brandLogo" alt="NeoMark logo">
-    <div class="brandCopy"><strong>NeoMark</strong><span class="version">v13.1</span></div>
+    <div class="brandCopy"><strong>NeoMark</strong><span class="version">v13.2</span></div>
   </div>
   <div class="topActions">
     <img id="langFlag" class="langFlag" alt="" src="https://img.icons8.com/emoji/48/spain-emoji.png"><select id="langSelect" class="topSelect" aria-label="Idioma"><option value="es">ES</option><option value="en">GB</option><option value="fr">FR</option><option value="it">IT</option><option value="de">DE</option><option value="cs">CZ</option><option value="ru">RU</option><option value="pl">PL</option><option value="zh">CN</option><option value="zh-tw">TW</option><option value="ja">JP</option><option value="ko">KR</option></select>
@@ -561,5 +561,5 @@ async function toggle(){start();if(!ctx){ui.state.textContent='UNAVAILABLE';retu
 ui.t.addEventListener('click',e=>{e.stopPropagation();const o=ui.r.classList.toggle('open');ui.t.setAttribute('aria-expanded',String(o))});ui.play.addEventListener('click',e=>{e.stopPropagation();toggle()});ui.prev.addEventListener('click',e=>{e.stopPropagation();idx=(idx-1+tracks.length)%tracks.length;update()});ui.next.addEventListener('click',e=>{e.stopPropagation();idx=(idx+1)%tracks.length;update()});ui.vol.addEventListener('input',()=>{vol=parseFloat(ui.vol.value);if(master)master.gain.setTargetAtTime(vol,ctx.currentTime,.03);localStorage.setItem('neomark_ambient_volume',String(vol))});document.addEventListener('click',e=>{if(!ui.r.contains(e.target))ui.r.classList.remove('open')});const saved=parseInt(localStorage.getItem('neomark_ambient_track')||'0',10);if(!isNaN(saved))idx=Math.max(0,Math.min(tracks.length-1,saved));update();
 })();
 </script>
-<script src="./neomark-suite.js?v=15"></script>
+<script src="./neomark-suite.js?v=16"></script>
 </body></html>
