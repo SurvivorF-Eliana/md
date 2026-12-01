@@ -13,8 +13,7 @@
 
 /* Dark is the safe default when no theme attribute has been applied. */
 :root,
-:root[data-theme="dark"],
-body:not(.paper):not([data-theme="bone"]) {
+:root[data-theme="dark"] {
   color-scheme: dark;
 
   --nm-accent: #6C63FF;
@@ -133,10 +132,12 @@ body.paper {
 
 /*
  * Compatibility aliases for the current NeoMark stylesheet and Suite.
- * These make a staged migration possible. Remove only after a repository-wide
- * search confirms that no component depends on the legacy names.
+ * Define them on both root and body so legacy body.paper overrides resolve
+ * against the Bone tokens instead of inheriting already-computed Dark values.
+ * Remove only after a repository-wide search confirms no dependency remains.
  */
-:root {
+:root,
+body {
   --bg: var(--nm-bg);
   --panel: var(--nm-surface-1);
   --panel2: var(--nm-surface-2);
@@ -166,8 +167,17 @@ body.paper {
   --inset-sm: var(--nm-inset-sm);
 }
 
-/* Baseline application controls. Component-specific rules remain elsewhere. */
-:where(button, input, select, textarea) {
+/* Baseline application controls only. Do not style user document controls here. */
+#app .iconBtn,
+#app .actionBtn,
+#app .topSelect,
+#app .toolbarBtn,
+#app .modeBtn,
+#app .mobileBtn,
+#app .fileNameInput,
+#nmSuite .nmbtn,
+#nmSuite .nmfield,
+#nmSuite .nmarea {
   font-family: var(--nm-font-ui);
   transition:
     background-color var(--nm-transition) var(--nm-ease),
@@ -177,17 +187,25 @@ body.paper {
     transform var(--nm-transition) var(--nm-ease);
 }
 
-:where(button, input, select, textarea):focus-visible,
-:where([role="button"], a):focus-visible {
+#app .iconBtn:focus-visible,
+#app .actionBtn:focus-visible,
+#app .topSelect:focus-visible,
+#app .toolbarBtn:focus-visible,
+#app .modeBtn:focus-visible,
+#app .mobileBtn:focus-visible,
+#app .fileNameInput:focus-visible,
+#nmSuite .nmbtn:focus-visible,
+#nmSuite .nmfield:focus-visible,
+#nmSuite .nmarea:focus-visible {
   outline: 2px solid var(--nm-accent-focus);
   outline-offset: 2px;
 }
 
 /* Use semantic status tokens. Accent is not a replacement for these states. */
-.nm-status-success { color: var(--nm-success); }
-.nm-status-warning { color: var(--nm-warning); }
-.nm-status-danger { color: var(--nm-danger); }
-.nm-status-muted { color: var(--nm-text-muted); }
+#nmSuite .nm-status-success { color: var(--nm-success); }
+#nmSuite .nm-status-warning { color: var(--nm-warning); }
+#nmSuite .nm-status-danger { color: var(--nm-danger); }
+#nmSuite .nm-status-muted { color: var(--nm-text-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   *,
