@@ -22,7 +22,7 @@ function nodeText(n){
  const next=translate(st.source);if(n.data!==next){n.data=next}st.rendered=next;
 }
 function attrs(el){
- if(el.matches(excluded))return;
+ if(el.matches(excluded)||el.closest(excluded))return;
  let st=attrState.get(el);if(!st){st=new Map();attrState.set(el,st)}
  for(const a of ['placeholder','title','aria-label','alt']){
   if(!el.hasAttribute(a))continue;let x=st.get(a);if(!x){x={source:el.getAttribute(a),rendered:null};st.set(a,x)}else if(el.getAttribute(a)!==x.rendered)x.source=el.getAttribute(a);
